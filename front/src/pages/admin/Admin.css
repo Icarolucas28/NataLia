@@ -1,0 +1,229 @@
+/* ------------------------------ Card de instituição ------------------------------ */
+.inst {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inst__topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.inst__nome {
+  flex: 1;
+  min-width: 0;
+}
+
+.inst__nome h3 {
+  font-size: 1.25rem;
+}
+
+.inst__nome span {
+  font-size: var(--t-mini);
+  color: var(--texto-2);
+}
+
+.inst__sigla {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.inst__sigla--pendente {
+  background: var(--dourado-claro);
+  color: var(--dourado-texto);
+}
+
+.inst__sigla--aprovada {
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+.inst__sigla--recusada {
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+}
+
+.inst__sigla--grande {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  font-size: 1.5rem;
+}
+
+.inst__dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 0;
+}
+
+.inst__dados > div,
+.ficha > div {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inst__dados dt,
+.ficha dt {
+  font-size: var(--t-mini);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.inst__dados dd,
+.ficha dd {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.inst__dados dd span {
+  font-size: var(--t-mini);
+  font-weight: 400;
+  color: var(--texto-2);
+}
+
+.inst__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda);
+}
+
+/* ------------------------------ Duas colunas ------------------------------ */
+.admin-duas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.admin-duas__principal {
+  flex: 1.5 1 440px;
+}
+
+.admin-duas__lado {
+  flex: 1 1 320px;
+}
+
+.admin-dica {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--e-4) 32px;
+  border-radius: var(--raio-painel);
+  background: linear-gradient(160deg, var(--noite), color-mix(in srgb, var(--noite) 75%, black));
+  color: #fff;
+  box-shadow: var(--sombra-escura);
+}
+
+.admin-dica h2 {
+  font-size: 1.5rem;
+}
+
+.lista-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-check li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lista-check li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--dourado);
+  color: #1D1D1F;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ------------------------------ Detalhe ------------------------------ */
+.detalhe-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.detalhe-topo__texto {
+  flex: 1 1 260px;
+}
+
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 0;
+}
+
+.lista-cartinhas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-cartinhas li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--cartao-2);
+}
+
+.lista-cartinhas li > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lista-cartinhas strong {
+  font-size: var(--t-rotulo);
+}
+
+.lista-cartinhas span {
+  font-size: var(--t-mini);
+  color: var(--texto-2);
+}
+
+

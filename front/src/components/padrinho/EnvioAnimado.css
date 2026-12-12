@@ -1,0 +1,319 @@
+.envio {
+  height: 250px;
+  margin-bottom: 28px;
+  border-radius: var(--raio-painel);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(255, 220, 140, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--cfg-ceu-vila-topo, #0E1C36), var(--cfg-ceu-vila-base, #22406E));
+}
+
+.envio__rastro {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.envio__rastro path {
+  fill: none;
+  stroke: var(--dourado);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.envio__palco {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 160px;
+  transform: translate(-50%, -50%);
+}
+
+/* cartinha */
+.envio__carta {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--papel-cartinha);
+  color: #2A2522;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+  transform: rotate(-3deg);
+}
+
+.envio__papel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  height: 100%;
+  background-image: repeating-linear-gradient(180deg, transparent 0 25px, var(--linhas-cartinha) 25px 26px);
+  font-family: var(--fonte-manuscrita);
+}
+
+.envio__saudacao {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--vermelho);
+}
+
+.envio__pedido {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.envio__nome {
+  margin-top: auto;
+  font-size: 1.15rem;
+  color: #6B655E;
+}
+
+.envio__mais {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  color: #fff;
+  font: 700 0.8125rem var(--fonte-texto);
+}
+
+.envio__carimbo {
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  opacity: 0.92;
+}
+
+/* envelope */
+.envio__envelope {
+  position: absolute;
+  inset: 18px 10px;
+  opacity: 0;
+}
+
+.envio__envelope-corpo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), #D9CDB4 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 1px), #D9CDB4 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat,
+    #F4ECDD;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+}
+
+.envio__envelope-corpo::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 45% 0;
+  background: #EADFC8;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envio__envelope-corpo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  padding: 5px;
+  background: repeating-linear-gradient(135deg, var(--faixa-1) 0 8px, #FBF6EC 8px 12px, var(--faixa-2) 12px 20px, #FBF6EC 20px 24px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.envio__envelope-selo {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  transform: rotate(6deg);
+}
+
+.envio__envelope-lacre {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  color: #fff;
+  font-size: 16px;
+}
+
+.envio__mascote {
+  position: absolute !important;
+  left: 6%;
+  bottom: 6px;
+}
+
+/* mensagem final (aparece depois do voo) */
+.envio__final {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: 90%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  opacity: 0;
+}
+
+.envio__final-titulo {
+  font-family: var(--fonte-manuscrita);
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--dourado);
+}
+
+.envio__final-texto {
+  font-size: var(--t-rotulo);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.envio:not(.envio--animado) .envio__final {
+  display: none;
+}
+
+.envio--animado .envio__final {
+  animation: envio-final 0.6s ease-out 3.6s forwards;
+}
+
+@keyframes envio-final {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ---------- Sequência animada ---------- */
+.envio--animado .envio__carimbo {
+  animation: envio-carimbar 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) 0.5s both;
+}
+
+.envio--animado .envio__carta {
+  animation: envio-carta-sai 0.45s ease-in 1.7s forwards;
+}
+
+.envio--animado .envio__envelope {
+  animation: envio-envelope-entra 0.4s ease-out 1.9s forwards, envio-voar 1.3s cubic-bezier(0.5, 0, 0.75, 0) 2.6s forwards;
+}
+
+.envio--animado .envio__rastro path {
+  stroke-dashoffset: 400;
+  animation: envio-rastro 1.4s ease-out 2.7s forwards;
+}
+
+.envio--animado .envio__mascote {
+  animation: envio-pulo 0.6s ease-in-out 3.2s 2;
+}
+
+/* estado final sem animação */
+.envio:not(.envio--animado) .envio__carimbo {
+  opacity: 0.92;
+}
+
+@keyframes envio-carimbar {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4) rotate(-40deg);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1) rotate(-14deg);
+  }
+}
+
+@keyframes envio-carta-sai {
+  to {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.6);
+  }
+}
+
+@keyframes envio-envelope-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes envio-voar {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(46vw, -220px) rotate(-18deg) scale(0.25);
+  }
+}
+
+@keyframes envio-rastro {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 400;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.6;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes envio-pulo {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envio--animado .envio__carta,
+  .envio--animado .envio__envelope,
+  .envio--animado .envio__carimbo,
+  .envio--animado .envio__rastro path,
+  .envio--animado .envio__final {
+    animation: none !important;
+  }
+  .envio--animado .envio__final {
+    display: none;
+  }
+  .envio--animado .envio__envelope {
+    opacity: 0;
+  }
+}
+
+/* destaque padrão dos cards */
+.envio {
+  box-shadow: var(--sombra-escura);
+}

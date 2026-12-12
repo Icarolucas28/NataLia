@@ -1,0 +1,25 @@
+/* ---- Avatar ---- */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+.avatar--pequena {
+  background: #E2F2E9;
+  color: #17694C;
+}
+
+.avatar--media {
+  background: #FDEFCB;
+  color: #7A4E00;
+}
+
+.avatar--grande {
+  background: #E3EAF6;
+  color: #152A4A;
+}
+

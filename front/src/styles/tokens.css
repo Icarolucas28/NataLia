@@ -1,0 +1,96 @@
+/* =====================================================================
+ * TOKENS · a pele do site (estilo Apple + correio natalino).
+ * As variáveis --cfg-* vêm do site.config.js (aplicadas pelo TemaContext).
+ * Os valores depois da vírgula são o padrão caso o config não carregue.
+ * ===================================================================== */
+:root {
+  /* Paleta principal */
+  --vermelho: var(--cfg-vermelho, #C41E3A);
+  --vermelho-escuro: color-mix(in srgb, var(--vermelho) 84%, black);
+  --vermelho-claro: #FDECEF;
+  --verde: var(--cfg-verde, #17694C);
+  --verde-escuro: color-mix(in srgb, var(--verde) 82%, black);
+  --verde-claro: #E6F4EC;
+  --noite: var(--cfg-noite, #152A4A);
+  --noite-claro: #EEF0F4;
+  --dourado: var(--cfg-dourado, #F2B544);
+  --dourado-claro: #FFF4DB;
+  --dourado-texto: #7A4E00;
+
+  /* Superfícies e texto */
+  --papel: var(--cfg-papel, #F5F5F7);
+  --cartao: #FFFFFF;
+  --cartao-2: #F7F7F9;
+  --tinta: var(--cfg-tinta, #1D1D1F);
+  --texto-2: #6E6E73;
+  --texto-3: #8E8E93;
+  --borda: #E5E5EA;
+  --borda-campo: #D2D2D7;
+
+  /* Cartinha (papel de carta) */
+  --papel-cartinha: var(--cfg-papel-cartinha, #FFFEFA);
+  --linhas-cartinha: var(--cfg-linhas-cartinha, #EFE8D8);
+  --faixa-1: var(--cfg-faixa-correio-1, #C41E3A);
+  --faixa-2: var(--cfg-faixa-correio-2, #152A4A);
+  --selo-fundo: var(--cfg-selo-fundo, #FFF8E7);
+  --selo-borda: var(--cfg-selo-borda, #C41E3A);
+  --carimbo: var(--cfg-carimbo, #17694C);
+
+  /* Tipografia (fontes vêm do config) */
+  --fonte-titulo: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --fonte-texto: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --fonte-manuscrita: 'Caveat', cursive;
+  --fonte-destaque: 'Playfair Display', Georgia, serif;
+  --t-titulo: clamp(2.25rem, 1.7rem + 2.2vw, 2.875rem); /* 44–46 px */
+  --t-secao: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
+  --t-pedido: 1.5rem;
+  --t-texto: 1rem;
+  --t-rotulo: 0.875rem;
+  --t-mini: 0.8125rem; /* 13 px · nenhum texto menor que isso */
+
+  /* Espaço e cantos */
+  --e-1: 8px;
+  --e-2: 16px;
+  --e-3: 24px;
+  --e-4: 40px;
+  --e-5: 72px;
+  --raio: 12px;
+  --raio-card: 20px;
+  --raio-painel: 28px;
+  --raio-pilula: 999px;
+  --largura: 1120px;
+
+  /* Sombras: leves, sem aro (estilo Apple) */
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 24px rgba(0, 0, 0, 0.05);
+  --sombra-2: 0 18px 40px rgba(0, 0, 0, 0.1);
+  --sombra-escura: 0 24px 48px -24px rgba(14, 28, 54, 0.55);
+  --destaque-card: var(--sombra-1);
+
+  --vidro: rgba(255, 255, 255, 0.72);
+  /* curvas suaves (ease-out exponencial): movimento sem "solavanco" */
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --transicao: 0.3s var(--suave);
+  color-scheme: light;
+}
+
+/* ------------------------------ Modo escuro ------------------------------ */
+[data-tema='escuro'] {
+  --papel: #0B1220;
+  --cartao: #141D2E;
+  --cartao-2: #1A2438;
+  --tinta: #F2F2F5;
+  --texto-2: #A9AEBB;
+  --texto-3: #868B98;
+  --borda: #243049;
+  --borda-campo: #34405A;
+  --vermelho-claro: color-mix(in srgb, var(--vermelho) 22%, #141D2E);
+  --verde-claro: color-mix(in srgb, var(--verde) 30%, #141D2E);
+  --noite-claro: #222D44;
+  --dourado-claro: color-mix(in srgb, var(--dourado) 20%, #141D2E);
+  --dourado-texto: #F6CD7A;
+  --papel-cartinha: #FBF7EE; /* a cartinha continua papel claro, como uma carta de verdade */
+  --vidro: rgba(11, 18, 32, 0.72);
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 22px rgba(0, 0, 0, 0.22);
+  --sombra-2: 0 18px 44px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}

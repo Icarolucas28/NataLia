@@ -1,0 +1,14 @@
+/* Fontes empacotadas no projeto (funcionam offline e sem CDN).
+ * Só o alfabeto latino (português) e só os pesos usados, para o site ficar leve.
+ * Títulos e textos usam a fonte do sistema (SF Pro no Mac/iPhone) e caem
+ * para Inter nos demais. Caveat = manuscrita das cartinhas. Playfair itálica =
+ * só o destaque do título da página inicial.
+ * Para trocar: npm install @fontsource/<fonte> e mude os imports abaixo
+ * + o campo "fontes" em src/config/site.config.js */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/caveat/latin-500.css';
+@import '@fontsource/caveat/latin-700.css';
+@import '@fontsource/playfair-display/latin-600-italic.css';

@@ -1,0 +1,12 @@
+{
+  "folders": [
+    { "name": "NataLIA", "path": "." }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/back/.venv/Scripts/python.exe",
+    "files.exclude": { "**/__pycache__": true, "**/node_modules": true }
+  },
+  "extensions": {
+    "recommendations": ["ms-python.python", "dbaeumer.vscode-eslint", "mtxr.sqltools", "mtxr.sqltools-driver-pg"]
+  }
+}

@@ -1,0 +1,115 @@
+/* Faixa do céu entre o texto do topo e os telhados da vila */
+.ceu {
+  position: absolute !important;
+  left: 0;
+  right: 0;
+  bottom: 120px;
+  height: 140px;
+  overflow: visible;
+}
+
+.nuvem {
+  position: absolute;
+  z-index: 2;
+  animation: nuvem-deriva 14s ease-in-out infinite alternate;
+}
+
+.nuvem--esq {
+  left: 2%;
+  bottom: 14px;
+  width: 190px;
+}
+
+.nuvem--dir {
+  right: 5%;
+  bottom: 40px;
+  width: 270px;
+  animation-delay: -6s;
+}
+
+@keyframes nuvem-deriva {
+  to {
+    transform: translateX(14px);
+  }
+}
+
+.treno {
+  position: absolute;
+  z-index: 1;
+  left: 4%;
+  bottom: 30px;
+  width: 210px;
+  color: #F2C75C;
+  opacity: 0;
+  animation: treno-voo 28s linear infinite 2s;
+}
+
+.treno__svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.treno__corpo {
+  animation: treno-balanco 1.6s ease-in-out infinite;
+}
+
+.treno__rastro circle {
+  animation: brilho-rastro 1.2s ease-in-out infinite;
+}
+
+.treno__rastro circle:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.treno__rastro circle:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.treno__rastro circle:nth-child(4) {
+  animation-delay: 0.9s;
+}
+
+/* sai da nuvem da esquerda, cruza o céu subindo devagar e some atrás da nuvem da direita */
+@keyframes treno-voo {
+  0% {
+    left: 4%;
+    bottom: 26px;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  48% {
+    left: calc(95% - 390px);
+    bottom: 62px;
+    opacity: 1;
+  }
+  55% {
+    left: calc(95% - 240px);
+    bottom: 70px;
+    opacity: 0;
+  }
+  100% {
+    left: calc(95% - 240px);
+    bottom: 70px;
+    opacity: 0;
+  }
+}
+
+@keyframes treno-balanco {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes brilho-rastro {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 760px) {
+  .ceu {
+    display: none;
+  }
+}

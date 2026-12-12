@@ -1,0 +1,40 @@
+.varal {
+  position: relative;
+  height: 26px;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--tinta);
+}
+
+.varal__camada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.varal__fio {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tinta) 22%, transparent);
+  stroke-width: 1.1;
+}
+
+/* pisca-pisca: duas camadas alternando, só opacidade (GPU) */
+.varal__brilho {
+  will-change: opacity;
+  animation: varal-piscar 4.8s ease-in-out infinite;
+}
+
+.varal__brilho--b {
+  animation-delay: -2.4s;
+}
+
+@keyframes varal-piscar {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}

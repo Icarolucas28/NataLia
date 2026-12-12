@@ -1,0 +1,344 @@
+/* Cabeçalho de vidro fosco (estilo Apple) + varal de luzes logo abaixo */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--vidro);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid color-mix(in srgb, var(--borda) 80%, transparent);
+}
+
+.topo .varal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: -1px;
+}
+
+.topo__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  min-height: 64px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.logo__icone {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--vermelho);
+  color: #fff;
+}
+
+.logo__texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo__texto strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.logo__texto small {
+  font-size: var(--t-mini);
+  color: var(--texto-2);
+}
+
+.topo__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topo__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: none;
+  font-size: var(--t-rotulo);
+  font-weight: 500;
+  color: var(--tinta);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.topo__link:hover {
+  background: color-mix(in srgb, var(--tinta) 6%, transparent);
+}
+
+.topo__link--ativo,
+.topo__link--ativo:hover {
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+  font-weight: 600;
+}
+
+.topo__acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.botao-tema {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--cartao);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.botao-tema:hover {
+  border-color: var(--texto-3);
+}
+
+.topo__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--noite);
+  color: #fff;
+  font-weight: 700;
+}
+
+[data-tema='escuro'] .topo__avatar {
+  background: var(--dourado);
+  color: #1D1D1F;
+}
+
+@media (max-width: 860px) {
+  .topo__nav {
+    order: 3;
+    width: 100%;
+    margin: 0 -8px;
+  }
+}
+
+/* ---- Rodapé (azul-noite, como no protótipo) ---- */
+.rodape {
+  position: relative;
+  margin-top: var(--e-5);
+  padding: 64px 0 28px;
+  background: linear-gradient(180deg, var(--noite), color-mix(in srgb, var(--noite) 80%, black));
+  color: rgba(255, 255, 255, 0.92);
+}
+
+[data-tema='escuro'] .rodape {
+  background: linear-gradient(180deg, #0E1828, #070D18);
+}
+
+.rodape__horizonte {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  max-width: none;
+  height: 70px;
+  pointer-events: none;
+}
+
+.rodape > .container {
+  position: relative;
+}
+
+/* faixa de chamada no topo do rodapé */
+.rodape__chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 24px 28px;
+  margin-bottom: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--raio-card);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rodape__chamada strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.rodape__chamada span {
+  font-size: var(--t-rotulo);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.rodape .rodape__botao-claro {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+}
+
+.rodape .rodape__botao-claro:hover:not(:disabled) {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rodape__grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px var(--e-4);
+}
+
+.rodape__marca {
+  flex: 2 1 280px;
+}
+
+.rodape__marca .logo__texto small {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.rodape__marca p {
+  max-width: 36ch;
+  margin-top: 14px;
+  font-size: var(--t-rotulo);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rodape__grade > :not(.rodape__marca) {
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rodape h3 {
+  margin-bottom: 2px;
+  font-family: var(--fonte-texto);
+  font-size: var(--t-mini);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.rodape__grade a,
+.rodape__grade button,
+.rodape__contato {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-rotulo);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rodape__grade a:hover,
+.rodape__grade button:hover {
+  color: var(--dourado);
+}
+
+.rodape__contato {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: auto;
+}
+
+a.rodape__contato {
+  cursor: pointer;
+}
+
+.rodape__contato svg {
+  flex: none;
+  color: var(--dourado);
+}
+
+.rodape__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: var(--t-mini);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.rodape__privacidade {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rodape__topo {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--raio-pilula);
+  background: none;
+  font-size: var(--t-mini);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.rodape__topo:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .topo__linha {
+    gap: 4px 12px;
+    min-height: 60px;
+  }
+  .logo .guirlanda {
+    width: 36px;
+    height: 36px;
+  }
+  .logo__texto strong {
+    font-size: 0.9375rem;
+  }
+  /* no celular o botão principal já está no topo da página */
+  .topo__acoes .btn--primario,
+  .topo__avatar {
+    display: none;
+  }
+  .topo__acoes .btn--fantasma {
+    padding: 0 10px;
+  }
+}

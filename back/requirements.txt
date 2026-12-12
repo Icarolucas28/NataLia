@@ -1,0 +1,12 @@
+# Bibliotecas do back (API)
+fastapi==0.166.0
+uvicorn[standard]==0.54.0
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4
+bcrypt==5.1.0
+pyjwt==2.15.0
+python-multipart==0.0.32
+pydantic-settings==2.16.4
+
+# Bibliotecas da IA (pasta ia), porque o back chama o modelo
+-r ../ia/requirements.txt

@@ -1,0 +1,52 @@
+.arvore {
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  overflow: visible;
+}
+
+.bolinha__corpo,
+.bolinha__halo,
+.bolinha__reflexo {
+  transition: opacity 0.6s var(--suave), transform 0.6s var(--suave);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bolinha--acesa .bolinha__corpo,
+.bolinha--acesa .bolinha__halo,
+.bolinha--acesa .bolinha__reflexo {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.arvore--visivel .bolinha--acesa .bolinha__corpo,
+.arvore--visivel .bolinha--acesa .bolinha__reflexo {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: var(--atraso);
+}
+
+.arvore--visivel .bolinha--acesa .bolinha__halo {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: var(--atraso);
+}
+
+.arvore__estrela path {
+  fill: #9A8C6A;
+  transition: fill 0.6s ease 1.8s;
+}
+
+.arvore__estrela-halo {
+  opacity: 0;
+  transition: opacity 0.8s ease 1.8s;
+}
+
+.arvore__estrela--acesa path {
+  fill: var(--dourado);
+}
+
+.arvore__estrela--acesa .arvore__estrela-halo {
+  opacity: 1;
+}

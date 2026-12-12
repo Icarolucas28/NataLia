@@ -1,0 +1,227 @@
+/* Telas de entrar e cadastro: painel decorado à esquerda + formulário à direita */
+.auth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 52px;
+  padding-bottom: 72px;
+}
+
+.auth__painel {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  min-height: 600px;
+  padding: 48px 44px 200px;
+  border-radius: var(--raio-painel);
+  color: #fff;
+  box-shadow: var(--sombra-escura);
+}
+
+/* acompanha a rolagem em telas largas: o formulário longo não deixa o painel vazio */
+@media (min-width: 1000px) {
+  .auth__painel {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+.auth__painel--noite {
+  background: linear-gradient(170deg, var(--noite), color-mix(in srgb, var(--noite) 72%, black));
+}
+
+.auth__painel--verde {
+  background: linear-gradient(170deg, var(--verde), var(--verde-escuro));
+  box-shadow: 0 24px 48px -24px rgba(23, 105, 76, 0.6);
+}
+
+.auth__guirlanda {
+  top: 26px;
+  right: 26px;
+  opacity: 0.95;
+}
+
+.auth__cena {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  height: 170px;
+}
+
+.auth__mascote {
+  left: 22%;
+  bottom: 12px;
+}
+
+.auth__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 40ch;
+}
+
+.auth__sobrelinha {
+  font-size: var(--t-rotulo);
+  font-weight: 600;
+  color: var(--dourado);
+}
+
+.auth__painel--verde .auth__sobrelinha {
+  color: #BFE8D2;
+}
+
+.auth__texto h1 {
+  padding-right: 64px;
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+  letter-spacing: -0.035em;
+}
+
+.auth__texto p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* lista em cartõezinhos translúcidos (protótipo) */
+.auth__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.auth__lista li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: var(--t-mini);
+  font-weight: 700;
+}
+
+.auth__lista li:first-child > span {
+  background: #fff;
+  color: var(--tinta);
+}
+
+.auth__lista strong {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.auth__lista small {
+  font-size: var(--t-rotulo);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* painel da instituição: lista em linhas com divisórias */
+.auth__painel--verde .auth__lista {
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.auth__painel--verde .auth__lista li {
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  background: none;
+}
+
+.auth__painel--verde .auth__lista li:first-child > span {
+  color: var(--verde);
+}
+
+.auth__form {
+  display: flex;
+  flex: 1.2 1 400px;
+  flex-direction: column;
+  gap: 22px;
+  padding: 44px;
+  border-radius: var(--raio-painel);
+}
+
+.auth__form h2 {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.auth__form > div:first-child .sobrelinha {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.auth__form > div:first-child p {
+  margin-top: 4px;
+}
+
+.auth__form form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth__outras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borda);
+}
+
+.auth__outras .linha > .btn {
+  flex: 1 1 160px;
+}
+
+@media (max-width: 600px) {
+  .auth {
+    padding-top: 28px;
+  }
+  .auth__painel {
+    min-height: 0;
+    padding: 32px 24px 180px;
+  }
+  .auth__form {
+    padding: 28px 22px;
+  }
+}
+
+/* frase manuscrita do painel de entrada */
+.auth__texto .auth__bilhete {
+  margin-top: 8px;
+  font-family: var(--fonte-manuscrita);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--dourado);
+}
+
+.auth__texto .auth__bilhete span {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth__opcao--padrinho {
+  color: var(--vermelho);
+}
+
+.auth__opcao--instituicao {
+  color: var(--verde);
+}

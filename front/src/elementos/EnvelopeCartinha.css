@@ -1,0 +1,173 @@
+.envelope-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 112px;
+  animation: surgir 0.9s var(--suave) backwards 0.2s;
+}
+
+.envelope {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+  height: 200px;
+}
+
+.envelope__fundo {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #E9DFCB;
+  box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+.envelope__carta {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: -128px;
+  height: 270px;
+  overflow: hidden;
+  border-radius: 8px 8px 4px 4px;
+  background: var(--papel-cartinha);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.envelope__papel {
+  position: relative;
+  padding: 18px 20px;
+  color: #2A2522;
+  background-image: repeating-linear-gradient(180deg, transparent 0 27px, var(--linhas-cartinha) 27px 28px);
+  background-position: 0 30px;
+  height: 100%;
+}
+
+.envelope__selo {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+
+/* o texto da carta ocupa só a faixa que fica acima do envelope */
+.envelope__saudacao {
+  padding-right: 52px;
+}
+
+.envelope__carimbo {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  opacity: 0.7;
+  transform: rotate(-14deg);
+}
+
+.envelope__saudacao {
+  margin-top: 4px;
+  font-family: var(--fonte-manuscrita);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--vermelho);
+  white-space: nowrap;
+}
+
+.envelope__pedido {
+  margin-top: 12px;
+  font-family: var(--fonte-manuscrita);
+  font-size: 1.25rem;
+  line-height: 28px;
+  color: #3A3330;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.envelope__linha {
+  display: block;
+  height: 3px;
+  width: 80%;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--noite) 15%, transparent);
+}
+
+.envelope__linha--curta {
+  width: 46%;
+}
+
+.envelope__frente {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.envelope__aba {
+  position: absolute;
+  inset: 0;
+}
+
+.envelope__aba--esq {
+  background: #F4ECDD;
+  clip-path: polygon(0 0, 54% 56%, 0 100%);
+}
+
+.envelope__aba--dir {
+  background: #EFE5D2;
+  clip-path: polygon(100% 0, 46% 56%, 100% 100%);
+}
+
+.envelope__aba--baixo {
+  background: #FBF6EC;
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+}
+
+/* borda de correio aéreo */
+.envelope__frente::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 5px;
+  background: repeating-linear-gradient(135deg, var(--faixa-1) 0 10px, #FBF6EC 10px 15px, var(--faixa-2) 15px 25px, #FBF6EC 25px 30px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.envelope__lacre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0 0 -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #E2475F, var(--vermelho) 60%, var(--vermelho-escuro));
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 0 0 4px rgba(0, 0, 0, 0.08);
+}
+
+.envelope-hero__selo-contagem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--raio-pilula);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: var(--t-rotulo);
+  font-weight: 600;
+}
+
+.ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dourado);
+}

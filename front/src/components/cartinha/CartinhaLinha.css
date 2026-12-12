@@ -1,0 +1,36 @@
+/* ---- Cartinha em linha ---- */
+.cartinha-linha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--cartao-2);
+}
+
+.cartinha-linha__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cartinha-linha__info > strong {
+  font-size: var(--t-mini);
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.cartinha-linha__pedido {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cartinha-linha__valor {
+  font-weight: 700;
+  white-space: nowrap;
+}
