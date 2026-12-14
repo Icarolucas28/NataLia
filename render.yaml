@@ -1,0 +1,43 @@
+# Deploy do back-end (FastAPI) no Render.
+# No Render: New > Blueprint > escolha este repositório. O front fica no Vercel (pasta front/).
+services:
+  - type: web
+    name: natalia-api
+    runtime: python
+    plan: free
+    region: virginia
+    # Instala o back e a IA e treina os modelos (a pasta ia/modelos não vai para o Git).
+    buildCommand: >-
+      pip install -r back/requirements.txt &&
+      cd ia &&
+      python treino/gerar_dados.py &&
+      python treino/treinar_ajustado.py &&
+      python treino/gerar_pares.py &&
+      python treino/treinar_match.py
+    startCommand: cd back && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/saude
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: MPLBACKEND
+        value: Agg
+      # Senha do banco: preencha no painel do Render (nunca no Git)
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SEGREDO
+        generateValue: true
+      - key: JWT_HORAS
+        value: "8"
+      # Endereço do front no Vercel, ex.: https://natalia.vercel.app
+      - key: CORS_ORIGENS
+        sync: false
+      # Endereço deste back no Render, ex.: https://natalia-api.onrender.com
+      - key: URL_PUBLICA
+        sync: false
+      # Endereço do front + /#, ex.: https://natalia.vercel.app/#
+      - key: URL_FRONT
+        sync: false
+      - key: PAGAMENTO_MODO
+        value: simulado
+      - key: PRAZO_PAGAMENTO_MIN
+        value: "30"
